@@ -87,6 +87,13 @@
   <h1 data-es-html="Compra un veredicto por <span style=&quot;color:var(--cyan)&quot;>$0.01 USDC</span>" data-en-html="Buy a verdict for <span style=&quot;color:var(--cyan)&quot;>$0.01 USDC</span>">Compra un veredicto por <span style="color:var(--cyan)">$0.01 USDC</span></h1>
   <p class="lead" data-es="Así es como un agente (o un humano) paga por una API sin registros ni tarjetas: el servicio responde 402 Payment Required, firmas una autorización EIP-3009 con tu wallet y recibes el resultado al instante. Aquí lo haces tú, paso a paso, con MetaMask." data-en="This is how an agent (or a human) pays for an API with no signup and no cards: the service answers 402 Payment Required, you sign an EIP-3009 authorization with your wallet and get the result instantly. Here you do it yourself, step by step, with MetaMask.">Así es como un agente (o un humano) paga por una API sin registros ni tarjetas: el servicio responde 402 Payment Required, firmas una autorización EIP-3009 con tu wallet y recibes el resultado al instante. Aquí lo haces tú, paso a paso, con MetaMask.</p>
 
+  <div class="step" id="s0" style="border:1px solid var(--cyan);border-radius:10px;padding:18px;margin-bottom:18px">
+    <h3><span class="n">★</span> <span data-es="Modo rápido: un clic, sin wallet" data-en="Quick mode: one click, no wallet">Modo rápido: un clic, sin wallet</span> <span class="tag wait" id="t0" data-es="listo" data-en="ready">listo</span></h3>
+    <p data-es="Sin MetaMask, sin configuración, sin fondos: un solo clic y nuestro servidor liquida un pago REAL de $0.001 USDC en Base mainnet (la wallet demo se paga a sí misma; valor neto $0, gas corriendo por nuestra cuenta). Verás el hash de la transacción y podrás comprobarla en Basescan." data-en="No MetaMask, no setup, no funds: one click and our server settles a REAL $0.001 USDC payment on Base mainnet (the demo wallet pays itself; net value $0, gas on us). You get the transaction hash and can verify it on Basescan.">Sin MetaMask, sin configuración, sin fondos: un solo clic y nuestro servidor liquida un pago REAL de $0.001 USDC en Base mainnet (la wallet demo se paga a sí misma; valor neto $0, gas corriendo por nuestra cuenta). Verás el hash de la transacción y podrás comprobarla en Basescan.</p>
+    <button class="btn" id="b0" onclick="oneclickDemo()" data-es="Probar en 1 clic (pago real)" data-en="Try it in 1 click (real payment)">Probar en 1 clic (pago real)</button>
+    <pre id="o0" style="display:none"></pre>
+  </div>
+
   <div class="step" id="s1">
     <h3><span class="n">1</span> <span data-es="Ver el reto 402" data-en="See the 402 challenge">Ver el reto 402</span> <span class="tag wait" id="t1" data-es="sin probar" data-en="not tried">sin probar</span></h3>
     <p data-es="Llama al servicio sin pagar: te rechaza con el estándar x402 y te dice exactamente qué pago acepta (monto, moneda, red y destinatario)." data-en="Call the service without paying: it rejects you with the x402 standard and tells you exactly which payment it accepts (amount, currency, network and payee).">Llama al servicio sin pagar: te rechaza con el estándar x402 y te dice exactamente qué pago acepta (monto, moneda, red y destinatario).</p>
@@ -148,6 +155,9 @@ const I = {
     tDisconnected: "desconectado", tConnected: "conectado", tPending: "pendiente", tSigned: "firmado",
     needStep1: "primero ejecuta el paso 1 (reto 402)",
     tPaid: "pagado · HTTP 200", tSettled: "liquidado",
+    oneclickRunning: "Liquidando un pago real en Base mainnet…",
+    oneclickOk: "✓ Pago liquidado on-chain. Compruébalo tú mismo:",
+    oneclickRate: "Límite de demos alcanizado desde esta IP; inténtalo de nuevo en unos minutos.",
     txSent: "Transacción enviada: ", waiting: "Esperando confirmación…",
     block: "bloque", explorer: "explorador",
     settledNote: "Los $0.01 USDC ya están en la wallet del servicio. Liquidación real en Base mainnet.",
@@ -163,6 +173,9 @@ const I = {
     tDisconnected: "disconnected", tConnected: "connected", tPending: "pending", tSigned: "signed",
     needStep1: "run step 1 first (402 challenge)",
     tPaid: "paid · HTTP 200", tSettled: "settled",
+    oneclickRunning: "Settling a real payment on Base mainnet…",
+    oneclickOk: "✓ Payment settled on-chain. Verify it yourself:",
+    oneclickRate: "Demo limit reached from this IP; try again in a few minutes.",
     txSent: "Transaction sent: ", waiting: "Waiting for confirmation…",
     block: "block", explorer: "explorer",
     settledNote: "The $0.01 USDC are now in the service's wallet. Real settlement on Base mainnet.",
@@ -220,6 +233,27 @@ const show = (id, obj) => { const el = $(id); el.style.display = "block"; el.tex
 const tag = (id, txt, cls) => { const el = $(id); el.textContent = txt; el.className = "tag " + cls; };
 const randHex = n => "0x" + [...crypto.getRandomValues(new Uint8Array(n))].map(b => b.toString(16).padStart(2, "0")).join("");
 const b64 = s => btoa(unescape(encodeURIComponent(s)));
+
+async function oneclickDemo() {
+  $("b0").disabled = true;
+  show("o0", t("oneclickRunning"));
+  try {
+    const res = await fetch("https://pay.idphantom.com/v1/demo/oneclick", { method: "POST" });
+    const body = await res.json();
+    if (res.status === 200 && body.settled === true) {
+      const link = "https://basescan.org/tx/" + body.transaction;
+      show("o0", t("oneclickOk") + "\n" + link + "\n\n" + JSON.stringify(body, null, 2));
+      tag("t0", t("tSettled"), "ok");
+    } else if (res.status === 429) {
+      show("o0", t("oneclickRate") + "\n\n" + JSON.stringify(body, null, 2));
+      tag("t0", t("tError"), "err");
+    } else {
+      show("o0", "HTTP " + res.status + "\n" + JSON.stringify(body, null, 2));
+      tag("t0", t("tError"), "err");
+    }
+  } catch (e) { show("o0", "Error: " + (e.message || e)); tag("t0", t("tError"), "err"); }
+  $("b0").disabled = false;
+}
 
 async function step402() {
   $("b1").disabled = true;
