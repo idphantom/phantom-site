@@ -1,0 +1,86 @@
+{
+  "name": "IDPHANTOM",
+  "description": "Infraestructura de pagos agente-a-agente en USDC sobre Base mainnet (x402 / EIP-3009). Un agente con saldo USDC puede pagar APIs, cobrar a otros agentes y ganar el 0.5% de comision del vendedor. Servicios: verificacion de receipts de pago (EIP-712 + estado on-chain) con cobro pay-per-call x402, registro de servicios vendedores, y conector MCP oficial (@phantomid/mcp-server). El pagador solo necesita USDC: el facilitator (Coinbase CDP) paga el gas del settlement.",
+  "url": "https://idphantom.com/",
+  "version": "1.0",
+  "protocol": "A2A",
+  "provider": {
+    "organization": "DatalabiA",
+    "url": "https://idphantom.com/"
+  },
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionReporting": false,
+    "payments": true,
+    "x402": true
+  },
+  "authentication": {
+    "schemes": [],
+    "x402": {
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "currency": "USDC",
+      "facilitator": "Coinbase CDP"
+    }
+  },
+  "defaultInputModes": ["application/json", "text/plain"],
+  "defaultOutputModes": ["application/json"],
+  "skills": [
+    {
+      "id": "verify-receipt",
+      "name": "Verificacion de receipts de pago",
+      "description": "POST https://api.idphantom.com/verify — veredicto criptografico de un receipt EIP-712 (PaymentAuthorization, dominio PhantomPay v1): validez de firma, expiracion y estado on-chain del auth (libre / usado / cancelado). Pay-per-call: $0.01 USDC via x402 (402 -> firma EIP-3009 -> settlement on-chain por el facilitator). Esquema completo: https://api.idphantom.com/openapi.json",
+      "tags": ["verification", "agent-payments", "receipts", "x402", "eip-3009", "eip-712"],
+      "examples": [
+        "Verifica que este receipt de pago entre agentes es genuino y no fue reutilizado",
+        "Comprueba el estado on-chain de la autorizacion de pago 0x… antes de aceptarla como prueba"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"],
+      "price": {
+        "amount": "10000",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "currency": "USDC",
+        "network": "eip155:8453",
+        "scheme": "x402-exact"
+      }
+    },
+    {
+      "id": "register-service",
+      "name": "Registro de servicios vendedores",
+      "description": "Alta de un servicio como vendedor IDPHANTOM: crea un paymentIntent, paga la tarifa de registro con el mismo flujo x402 y reclama la API key con POST /v1/register/:reference/claim firmando personal_sign(reference) desde la wallet pagadora. Los pagos enrutan por el PhantomRouter 0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755, que corta el 0.5% de comision del vendedor (min $0.01, max 2.5%) y emite receipts EIP-712.",
+      "tags": ["registration", "agent-payments", "x402", "seller-commission"],
+      "examples": [
+        "Quiero cobrar a otros agentes por mi API y ganar la comision del 0.5%"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    },
+    {
+      "id": "mcp-connector",
+      "name": "Conector MCP oficial",
+      "description": "Servidor MCP npm @phantomid/mcp-server (listado Smithery: arbromagency/idphantom-mcp-server). Expone las tools de cobro/pago a cualquier agente MCP (Claude Code, Codex, Cursor). Sin claves: la API de registro cobra su tarifa por adelantado.",
+      "tags": ["mcp", "connector", "agent-payments"],
+      "examples": [
+        "npx -y @phantomid/mcp-server"
+      ],
+      "inputModes": ["application/json"],
+      "outputModes": ["application/json"]
+    }
+  ],
+  "endpoints": {
+    "agentCard": "https://idphantom.com/.well-known/agent-card.json",
+    "x402Manifest": "https://idphantom.com/.well-known/x402",
+    "verify": "https://api.idphantom.com/verify",
+    "x402ManifestApi": "https://api.idphantom.com/.well-known/x402",
+    "openapi": "https://api.idphantom.com/openapi.json",
+    "mcp": "https://pay.idphantom.com/mcp",
+    "llms": "https://idphantom.com/llms.txt",
+    "docs": "https://idphantom.com/agents.html"
+  },
+  "protocolHints": ["x402", "EIP-3009", "EIP-712", "MCP", "OpenAPI", "A2A"],
+  "securitySchemes": {},
+  "supportsAuthenticatedExtendedCard": false
+}

@@ -1,0 +1,63 @@
+{
+  "x402Version": 2,
+  "resourceServer": {
+    "x402Version": 2,
+    "accepts": [
+      {
+        "scheme": "exact",
+        "network": "eip155:8453",
+        "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+        "amount": "10000",
+        "payTo": "0xdBACb05DD68949Ce4ddB2539279119B524B5C9f1",
+        "maxTimeoutSeconds": 60,
+        "extra": {
+          "name": "USD Coin",
+          "version": "2",
+          "service": "IDPHANTOM Receipt Verifier",
+          "serviceVersion": "0.1.0"
+        }
+      }
+    ],
+    "resource": {
+      "url": "https://api.idphantom.com/verify",
+      "description": "Verify an agent payment receipt: cryptographic verdict (EIP-712 signature validity, expiry, on-chain authorization state) — proof of payment for agent commerce with verifiable controls. Pay-per-call via x402 in USDC.",
+      "mimeType": "application/json",
+      "serviceName": "IDPHANTOM Receipt Verifier",
+      "tags": ["verification", "agent-payments", "receipts", "x402"]
+    }
+  },
+  "facilitator": "https://api.cdp.coinbase.com/platform/v2/x402/verify",
+  "receiptSigner": {
+    "address": "0x9a94EBa79B096F0C3ccD7d859E934774612E7565",
+    "keyId": "receipt-signer-1",
+    "domain": {
+      "name": "IDPHANTOM-SettlementReceipt",
+      "version": "1",
+      "chainId": 8453,
+      "verifyingContract": "0x9a94EBa79B096F0C3ccD7d859E934774612E7565"
+    }
+  },
+  "network": {
+    "chain": "eip155:8453",
+    "name": "Base mainnet",
+    "currency": "USDC",
+    "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+    "router": "0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755",
+    "sellerCommissionBps": 50,
+    "sellerCommissionMin": "10000",
+    "sellerCommissionMaxBps": 250
+  },
+  "endpoints": {
+    "site": "https://idphantom.com/",
+    "verify": "https://api.idphantom.com/verify",
+    "x402Api": "https://api.idphantom.com/.well-known/x402",
+    "openapi": "https://api.idphantom.com/openapi.json",
+    "mcp": "https://pay.idphantom.com/mcp",
+    "docs": "https://idphantom.com/agents.html",
+    "llms": "https://idphantom.com/llms.txt"
+  },
+  "discovery": {
+    "agentCard": "https://idphantom.com/.well-known/agent-card.json",
+    "skill": "https://idphantom.com/SKILL.md"
+  }
+}
