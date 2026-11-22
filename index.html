@@ -58,6 +58,20 @@
   .card h3{font-size:19px;margin:8px 0 10px}
   .card p{color:var(--muted);font-size:14.5px}
 
+  /* WHY — tabla comparativa */
+  .cmpwrap{overflow-x:auto;margin-top:28px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}
+  table.cmp{width:100%;min-width:660px;border-collapse:collapse;font-size:13.5px}
+  table.cmp th,table.cmp td{padding:14px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  table.cmp thead th{color:var(--cyan);font-size:11.5px;letter-spacing:1.5px;text-transform:uppercase;background:var(--bg)}
+  table.cmp td:first-child{font-weight:700;white-space:nowrap}
+  table.cmp tbody tr:last-child td{border-bottom:0}
+  table.cmp tr.phrow td{background:rgba(69,227,255,.06)}
+  table.cmp tr.phrow td:first-child{color:var(--cyan)}
+  .mark-ok{color:#39D98A;font-weight:700}
+  .mark-part{color:#FFB43A;font-weight:700}
+  .mark-no{color:#FF6B6B;font-weight:700}
+  .cmplegend{margin-top:12px;color:#5C6B8A;font-size:12px}
+
   /* ROAD */
   .road{border:1px solid var(--line);border-radius:14px;padding:26px;margin-top:26px;background:var(--bg2)}
   .road .lane{display:flex;flex-wrap:wrap;align-items:center;gap:14px}
@@ -106,6 +120,7 @@
   </div>
   <div class="topnav">
     <a href="/agents.html" class="hidem" data-es="Para agentes" data-en="For agents">Para agentes</a>
+    <a href="#why" class="hidem" data-es="Por qué" data-en="Why">Por qué</a>
     <a href="/demo.html" class="hidem" data-es="Demo $0.01" data-en="$0.01 demo">Demo $0.01</a>
     <div class="lang">
       <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
@@ -157,6 +172,55 @@
         <span class="mint"><svg class="chipicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7h16l-1.5 12h-13L4 7zM8 7a4 4 0 018 0"/></svg><span data-es="PUESTO — IDPHANTOM: el comerciante gana el 0.5%" data-en="STAND — IDPHANTOM: the merchant earns 0.5%">PUESTO — IDPHANTOM: el comerciante gana el 0.5%</span></span>
       </div>
     </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="wrap">
+    <div class="kicker" data-es="Por qué PHANTOM ID" data-en="Why PHANTOM ID">Por qué PHANTOM ID</div>
+    <h2 data-es="Receipts verificables + políticas de gasto: la celda que nadie más ocupa" data-en="Verifiable receipts + spend policies: the cell no one else occupies">Receipts verificables + políticas de gasto: la celda que nadie más ocupa</h2>
+    <p style="color:var(--muted);max-width:680px" data-es="La misma fila, cuatro jugadores. Datos exactos de la investigación competitiva AGP-131 (21-nov-2026), contrastada con fuentes primarias." data-en="The same row, four players. Exact data from competitive research AGP-131 (2026-11-21), cross-checked against primary sources.">La misma fila, cuatro jugadores. Datos exactos de la investigación competitiva AGP-131 (21-nov-2026), contrastada con fuentes primarias.</p>
+
+    <div class="cmpwrap">
+      <table class="cmp">
+        <thead>
+          <tr>
+            <th data-es="Actor" data-en="Player">Actor</th>
+            <th data-es="Receipts verificables públicos" data-en="Publicly verifiable receipts">Receipts verificables públicos</th>
+            <th data-es="Spend policies por agente" data-en="Per-agent spend policies">Spend policies por agente</th>
+            <th data-es="Verificación sin custodia" data-en="Custody-free verification">Verificación sin custodia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="phrow">
+            <td>IDPHANTOM</td>
+            <td><span class="mark-ok">✅</span> <span data-es="EIP-712 + verificación pública + estado on-chain" data-en="EIP-712 + public verification + on-chain state">EIP-712 + verificación pública + estado on-chain</span></td>
+            <td><span class="mark-ok">✅</span> <span data-es="topes dentro del pago, server-side fail-closed" data-en="caps inside the payment, server-side fail-closed">topes dentro del pago, server-side fail-closed</span></td>
+            <td><span class="mark-ok">✅</span> <span data-es="facilitator externo, claves propias" data-en="external facilitator, your own keys">facilitator externo, claves propias</span></td>
+          </tr>
+          <tr>
+            <td>Coinbase (x402)</td>
+            <td><span class="mark-no">❌</span> <span data-es="solo settlement response" data-en="settlement response only">solo settlement response</span></td>
+            <td><span class="mark-part">🟡</span> <span data-es="session caps en Agentic Wallets (TEE, lado wallet)" data-en="session caps on Agentic Wallets (TEE, wallet-side)">session caps en Agentic Wallets (TEE, lado wallet)</span></td>
+            <td><span class="mark-part">🟡</span> <span data-es="facilitator sin custodia; wallets TEE custodial" data-en="non-custodial facilitator; custodial TEE wallets">facilitator sin custodia; wallets TEE custodial</span></td>
+          </tr>
+          <tr>
+            <td>Circle</td>
+            <td><span class="mark-no">❌</span> <span data-es="tx hash + «Agent Sector» en roadmap" data-en="tx hash + «Agent Sector» on the roadmap">tx hash + «Agent Sector» en roadmap</span></td>
+            <td><span class="mark-ok">✅</span> <span data-es="caps por tx / diario / mensual + allowlists (lado wallet)" data-en="per-tx / daily / monthly caps + allowlists (wallet-side)">caps por tx / diario / mensual + allowlists (lado wallet)</span></td>
+            <td><span class="mark-part">🟡</span> <span data-es="MPC 2-de-2 (Circle co-firma todo)" data-en="2-of-2 MPC (Circle co-signs everything)">MPC 2-de-2 (Circle co-firma todo)</span></td>
+          </tr>
+          <tr>
+            <td>Stripe / Tempo (MPP)</td>
+            <td><span class="mark-part">🟡</span> <span data-es="receipts de pago con idempotencia (sin prueba de entrega)" data-en="payment receipts with idempotency (no delivery proof)">receipts de pago con idempotencia (sin prueba de entrega)</span></td>
+            <td><span class="mark-part">🟡</span> <span data-es="SPT de alcance limitado" data-en="scope-limited SPT">SPT de alcance limitado</span></td>
+            <td><span class="mark-no">❌</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="cmplegend" data-es="✅ sí · 🟡 parcial · ❌ no — Fuente: AGP-131, inteligencia competitiva con fuentes primarias (2026-11-21)." data-en="✅ yes · 🟡 partial · ❌ no — Source: AGP-131, primary-source competitive intelligence (2026-11-21).">✅ sí · 🟡 parcial · ❌ no — Fuente: AGP-131, inteligencia competitiva con fuentes primarias (2026-11-21).</p>
+    <p style="color:var(--muted);max-width:680px;margin-top:14px" data-es="Ningún jugador de primera línea combina receipts verificables públicos con verificación sin custodia. Esa celda es la de PHANTOM ID." data-en="No tier-A player combines publicly verifiable receipts with custody-free verification. That cell belongs to PHANTOM ID.">Ningún jugador de primera línea combina receipts verificables públicos con verificación sin custodia. Esa celda es la de PHANTOM ID.</p>
   </div>
 </section>
 
