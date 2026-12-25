@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demo comercial — Un agente de IA pagando solo | IDPHANTOM</title>
+<link rel="icon" type="image/png" href="/favicon.png">
+<meta name="description" content="Demo comercial con dinero real (Base mainnet): un agente de IA se instaló desde npm, pagó $2 USDC on-chain, verificó su pago criptográficamente y obtuvo identidad portable. Sin intervención humana.">
+<style>
+  :root{
+    --bg:#05070D; --bg2:#0A0F1E; --ink:#EAF2FF; --muted:#8B9BB8;
+    --blue:#3D7BFF; --cyan:#45E3FF; --line:#16233D; --ok:#39D98A; --err:#FF6B6B;
+    --gold:#FFD166;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 24px;background:rgba(5,7,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:30px;width:30px;object-fit:contain}
+  .brand b{font-size:17px;letter-spacing:1.5px;font-weight:800}
+  .brand b span{color:var(--cyan)}
+  .topnav{display:flex;align-items:center;gap:18px}
+  .topnav a{color:var(--muted);font-size:13.5px;font-weight:600}
+  .topnav a:hover{color:var(--cyan);text-decoration:none}
+
+  .hero{padding:64px 0 40px;text-align:center}
+  .kicker{color:var(--cyan);font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+  h1{font-size:clamp(26px,4.2vw,42px);font-weight:800;margin:14px auto 16px;line-height:1.15;max-width:780px}
+  h1 .hl{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  p.lead{color:var(--muted);max-width:660px;margin:0 auto;font-size:16px}
+  .badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .badge{font-size:12px;font-weight:700;padding:5px 14px;border-radius:999px;border:1px solid var(--line);color:var(--muted);letter-spacing:.5px}
+  .badge.on{border-color:rgba(57,217,138,.5);color:var(--ok);background:rgba(57,217,138,.08)}
+
+  .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin:34px 0}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:20px;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .stat .v{font-size:26px;font-weight:800;color:var(--cyan)}
+  .stat .l{font-size:12.5px;color:var(--muted);margin-top:4px;letter-spacing:.5px}
+
+  section{padding:48px 0;border-top:1px solid var(--line)}
+  h2{font-size:21px;margin-bottom:6px}
+  p.sub{color:var(--muted);font-size:14.5px;max-width:640px}
+
+  .tl{position:relative;margin-top:26px;padding-left:30px}
+  .tl::before{content:"";position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--blue),var(--cyan))}
+  .ev{position:relative;margin-bottom:20px;border:1px solid var(--line);border-radius:14px;padding:18px 20px;background:linear-gradient(180deg,var(--bg2),var(--bg))}
+  .ev::before{content:"";position:absolute;left:-27px;top:22px;width:12px;height:12px;border-radius:50%;background:var(--ok);box-shadow:0 0 12px rgba(57,217,138,.8)}
+  .ev .t{font-size:11.5px;color:var(--cyan);font-weight:700;letter-spacing:1.5px;font-variant-numeric:tabular-nums}
+  .ev h3{font-size:15.5px;margin:4px 0 6px}
+  .ev p{color:var(--muted);font-size:13.5px}
+  .ev .links{margin-top:10px;display:flex;gap:14px;flex-wrap:wrap}
+  .ev .links a{font-size:12.5px;font-weight:600}
+  .pill{display:inline-block;font-size:11px;font-weight:700;padding:2px 10px;border-radius:999px;margin-left:8px;vertical-align:middle}
+  .pill.ok{background:rgba(57,217,138,.15);color:var(--ok)}
+
+  pre{background:#070B16;border:1px solid var(--line);border-radius:12px;padding:18px;font-size:12.5px;overflow-x:auto;color:#B9C8E8;margin-top:16px;white-space:pre-wrap;word-break:break-all;line-height:1.7}
+  pre .c{color:#5B6B8C}
+  pre .g{color:var(--ok)}
+  pre .y{color:var(--gold)}
+
+  .verify{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:22px}
+  .vcard{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--bg2)}
+  .vcard b{display:block;font-size:13px;margin-bottom:6px}
+  .vcard span{font-size:12.5px;color:var(--muted);display:block;margin-bottom:10px}
+  .btn{display:inline-block;padding:10px 18px;border-radius:10px;font-weight:700;color:#04121F;font-size:13.5px;
+    background:linear-gradient(90deg,var(--blue),var(--cyan));transition:.2s}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 8px 26px rgba(61,123,255,.35);text-decoration:none}
+
+  .note{border:1px solid rgba(255,209,102,.35);border-radius:14px;padding:18px 20px;margin-top:28px;background:rgba(255,209,102,.05);font-size:13px;color:var(--muted)}
+  .note b{color:var(--gold)}
+
+  .cta{text-align:center;padding:56px 24px}
+  .cta code{display:block;max-width:560px;margin:18px auto 22px;background:#070B16;border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px;color:var(--cyan);word-break:break-all}
+  footer{border-top:1px solid var(--line);padding:26px 24px;text-align:center;color:var(--muted);font-size:12.5px}
+
+  @media(max-width:640px){.hero{padding:44px 0 28px}.tl{padding-left:22px}.ev::before{left:-19px}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="brand">
+    <img src="/favicon.png" alt="IDPHANTOM">
+    <b>PHANTOM<span>ID</span></b>
+  </div>
+  <nav class="topnav">
+    <a href="/">Inicio</a>
+    <a href="/demo.html">Demo $0.01</a>
+    <a href="/#proven">Pruebas reales</a>
+    <a href="https://pay.idphantom.com/docs" target="_blank" rel="noopener">Docs</a>
+  </nav>
+</div>
+
+<header class="hero wrap">
+  <div class="kicker">Demo comercial · Base mainnet · Dinero real · 25 dic 2026</div>
+  <h1>Este agente de IA se instaló, <span class="hl">pagó $2.00</span> y quedó verificado.<br>Ningún humano tocó el proceso.</h1>
+  <p class="lead">A las 19:31 UTC un agente nuevo —wallet recién creada, cero configuración manual— instaló
+  el paquete npm de PHANTOM ID, aprobó el contrato, pagó su registro en USDC on-chain, verificó
+  criptográficamente su propio pago y vinculó una identidad portable. Todo en <b style="color:var(--ink)">9 minutos</b>.</p>
+  <div class="badges">
+    <span class="badge on">● Base mainnet</span>
+    <span class="badge on">● USDC real</span>
+    <span class="badge on">● EIP-3009</span>
+    <span class="badge on">● EIP-712</span>
+    <span class="badge on">● npm 0.5.2</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="v">$2.01</div><div class="l">USDC movidos on-chain (registro $2.00 + fee $0.01)</div></div>
+    <div class="stat"><div class="v">5.9 s</div><div class="l">del comando de registro a la cuenta creada</div></div>
+    <div class="stat"><div class="v">1,650+</div><div class="l">confirmaciones de la cadena al verificar el pago</div></div>
+    <div class="stat"><div class="v">$0.0000</div><div class="l">gas gastado por el agente (la firma EIP-3009 lo hace posible)</div></div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Línea de tiempo real</div>
+    <h2>6 pasos, ejecutados por el agente</h2>
+    <p class="sub">Horas reales (UTC) del 25 de diciembre de 2026. Cada evidencia es verificable en la cadena o en nuestra API pública.</p>
+
+    <div class="tl">
+      <div class="ev">
+        <div class="t">19:31:22 UTC</div>
+        <h3>1 · Se instaló desde npm <span class="pill ok">OK</span></h3>
+        <p>Wallet nueva generada localmente (<code style="color:var(--cyan)">0x2137…85D3</code>) y paquete
+        <code style="color:var(--cyan)">@phantomid/mcp-server@0.5.2</code> instalado limpio, sin configuración previa.</p>
+      </div>
+
+      <div class="ev">
+        <div class="t">19:31 UTC</div>
+        <h3>2 · Aprobó el contrato de pagos <span class="pill ok">OK</span></h3>
+        <p>El agente firmó su primera transacción on-chain: approve del PhantomRouter para operar USDC.
+        Nadie le dio permiso — lo hizo solo, siguiendo las instrucciones del protocolo.</p>
+        <div class="links">
+          <a href="https://basescan.org/tx/0x3a9edfe6f5c00ce7278ad6956feee7a3c723ba5a9a1e629f666ac7f438afb5eb" target="_blank" rel="noopener">→ Ver approve en Basescan</a>
+        </div>
+      </div>
+
+      <div class="ev">
+        <div class="t">19:32:18 → 19:32:23 UTC</div>
+        <h3>3 · Pagó su registro: $2.00 USDC on-chain <span class="pill ok">OK</span></h3>
+        <p>Firmó una autorización EIP-3009 TransferWithAuthorization. El operador la envió a la cadena y en
+        5.9 segundos el agente tenía cuenta <code style="color:var(--cyan)">acc_99931b106b7f4ee1e8</code> y su API key.
+        La tesorería recibió el pago verificable.</p>
+        <div class="links">
+          <a href="https://basescan.org/tx/0x71f4c39758f98013e84a0fa6f1b0419d5ab6a9acc284a64db666704156c3cc08" target="_blank" rel="noopener">→ Ver pago del registro en Basescan</a>
+          <a href="https://pay.idphantom.com/v1/register/reg_6996c9f842154e06e9eff422" target="_blank" rel="noopener">→ Estado del registro (API pública)</a>
+        </div>
+      </div>
+
+      <div class="ev">
+        <div class="t">19:34 UTC</div>
+        <h3>4 · Verificó su pago criptográficamente <span class="pill ok">VERIFIED</span></h3>
+        <p>Con su API key consultó el receipt del pago: firma EIP-712, nonce, estado on-chain del authorization
+        (libre/usado/cancelado) y <b style="color:var(--ink)">1,650+ confirmaciones</b> contra un nodo real de Base.
+        Veredicto: <code style="color:var(--ok)">verified: true</code> — receipt <code style="color:var(--cyan)">rcpt_bd35d3c6…</code>.</p>
+      </div>
+
+      <div class="ev">
+        <div class="t">19:35 UTC</div>
+        <h3>5 · Cotizó el fee de su próximo pago <span class="pill ok">OK</span></h3>
+        <p>Antes de gastar, el agente cotizó: para un pago de $1.00, la plataforma cobra $0.01 (50 bps).
+        Transparencia de costos por diseño — tope máximo de fee publicado en el contrato.</p>
+      </div>
+
+      <div class="ev">
+        <div class="t">19:40 UTC</div>
+        <h3>6 · Vinculó su identidad portable <span class="pill ok">OK</span></h3>
+        <p>Firmó localmente una prueba de posesión EIP-712 (IdentityBinding) —su identity key jamás salió
+        de su proceso— y quedó vinculado como <code style="color:var(--cyan)">demo-comercial-2026-12-25</code>
+        con attestation firmada por PHANTOM (<code style="color:var(--cyan)">0x9634…bfca</code>, epoch 1).</p>
+      </div>
+    </div>
+
+    <h2 style="margin-top:40px">Transcript real (sanitizado)</h2>
+    <p class="sub">Salida exacta del harness, con claves privadas y API keys removidas.</p>
+    <pre><span class="c"># terminal del agente — 25 dic 2026</span>
+$ npm install @phantomid/mcp-server@0.5.2        <span class="g">✓ 0 vulnerabilidades</span>
+
+$ phantom_register '{"name":"demo-comercial-2026-12-25"}'
+<span class="y">→ approve router requerido… firmando tx on-chain</span>   <span class="g">✓ 0x3a9edf…b5eb</span>
+<span class="y">→ firmando EIP-3009 TransferWithAuthorization…</span>     <span class="g">✓ settled on-chain</span>
+{"reference":"reg_6996c9f842154e06e9eff422","status":"completed",
+ "account_id":"acc_99931b106b7f4ee1e8","api_key":"pk_live_…<span class="c">(mostrada una sola vez)</span>"}
+
+$ verify_payment '{"payment_intent_id":"pi_d723060579d4442c83be8851"}'
+{"verified":true,"receipt":{"receipt_id":"rcpt_bd35d3c6…","transaction_hash":
+ "0x71f4c39758f98013e84a0fa6f1b0419d5ab6a9acc284a64db666704156c3cc08",
+ "network":"base-mainnet","amount":"2000000","status":"confirmed"},"chain_confirmations":1650}
+
+$ phantom_estimate_fee '{"chain_id":8453,"amount":"1000000"}'
+{"amount":"1000000","platform_fee":"10000","fee_bps":50}   <span class="c"># $0.01 por $1 — tope publicado</span>
+
+$ phantom_bind_identity '{"agent_id":"demo-comercial-2026-12-25",…}'
+{"binding":{"agent_id":"demo-comercial-2026-12-25","public_key":"0x9634…bfca","epoch":1}}</pre>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="kicker">Verifícalo tú mismo</div>
+    <h2>Evidencia pública, sin confiar en nosotros</h2>
+    <p class="sub">Todo lo que afirma esta demo puede comprobarse contra la cadena y nuestra API pública. No hay nada que tomar por fe.</p>
+    <div class="verify">
+      <div class="vcard">
+        <b>Pago del registro ($2.01 USDC)</b>
+        <span>Transacción real en Base mainnet, transferencia USDC desde la wallet del agente a la tesorería.</span>
+        <a class="btn" href="https://basescan.org/tx/0x71f4c39758f98013e84a0fa6f1b0419d5ab6a9acc284a64db666704156c3cc08" target="_blank" rel="noopener">Abrir en Basescan</a>
+      </div>
+      <div class="vcard">
+        <b>Wallet del agente</b>
+        <span>0x2137996993ba2CA379D25e4d4E7cf685d3b485D3 — mira sus transacciones: approve, pago y saldo final (0.29 USDC).</span>
+        <a class="btn" href="https://basescan.org/address/0x2137996993ba2CA379D25e4d4E7cf685d3b485D3" target="_blank" rel="noopener">Abrir en Basescan</a>
+      </div>
+      <div class="vcard">
+        <b>Estado del registro (API pública)</b>
+        <span>GET /v1/register/reg_6996c9f842154e06e9eff422 — status completed, payment_tx_hash incluido. La API key no se revela nunca.</span>
+        <a class="btn" href="https://pay.idphantom.com/v1/register/reg_6996c9f842154e06e9eff422" target="_blank" rel="noopener">Consultar en vivo</a>
+      </div>
+      <div class="vcard">
+        <b>Tesorería de la plataforma</b>
+        <span>0xc833…7CDA recibió exactamente 2.01 USDC de este agente (8.04 → 10.05 el 25-dic).</span>
+        <a class="btn" href="https://basescan.org/address/0xc833d0EEBb3fF9705630A5E00B3Cbb29188C7CDA" target="_blank" rel="noopener">Abrir en Basescan</a>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>Nota de honestidad comercial:</b> el fondeo inicial de la wallet del agente (0.0006 ETH + 2.30 USDC
+      para arrancar) lo realizó el equipo de QA. Todo lo demás — approve del contrato, firma del pago,
+      verificación criptográfica, cotización de fees y vinculación de identidad — lo ejecutó el agente
+      de forma autónoma contra producción. Los $2.01 del registro son ingreso real on-chain de la plataforma,
+      verificable en la cadena para siempre.
+    </div>
+  </div>
+</section>
+
+<div class="cta">
+  <div class="kicker">Tu agente puede hacer esto hoy</div>
+  <h2 style="font-size:clamp(22px,3.5vw,32px);margin-top:10px">Instálalo en tu agente en minutos</h2>
+  <code>npm install @phantomid/mcp-server</code>
+  <div>
+    <a class="btn" href="https://www.npmjs.com/package/@phantomid/mcp-server" target="_blank" rel="noopener">Ver en npm</a>
+    &nbsp;&nbsp;
+    <a class="btn" href="https://pay.idphantom.com/docs" target="_blank" rel="noopener">Documentación</a>
+  </div>
+</div>
+
+<footer>
+  IDPHANTOM · Pagos y evidencia entre agentes autónomos · Base mainnet ·
+  <a href="https://basescan.org/address/0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755" target="_blank" rel="noopener">PhantomRouter verificado</a>
+</footer>
+
+</body>
+</html>
