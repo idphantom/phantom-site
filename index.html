@@ -106,6 +106,18 @@
   .live a.btn{border:1px solid var(--line);border-radius:10px;padding:12px 18px;font-size:14px;font-weight:600;color:var(--ink);background:var(--bg2)}
   .live a.btn:hover{border-color:var(--cyan);text-decoration:none}
 
+  /* PROVEN — flujo E2E real con dinero (logro 2026-12-24) */
+  .proof-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:26px}
+  .pstep{border:1px solid var(--line);border-radius:14px;padding:22px;background:linear-gradient(180deg,var(--bg2),var(--bg));display:flex;flex-direction:column;gap:8px}
+  .pstep .num{font-size:12px;font-weight:800;color:var(--cyan);letter-spacing:2px}
+  .pstep h3{font-size:17px}
+  .pstep code.cmd{display:block;background:#070B16;border:1px solid var(--line);border-radius:8px;padding:9px 12px;font-size:12px;color:var(--cyan);word-break:break-all}
+  .pstep p{color:var(--muted);font-size:13.5px}
+  .onchain{margin-top:18px;border:1px solid rgba(57,217,138,.35);border-radius:12px;padding:16px 20px;background:rgba(57,217,138,.05);font-size:13.5px;color:var(--muted);word-break:break-word}
+  .onchain b{color:var(--ink)}
+  .seal{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(69,227,255,.4);border-radius:999px;padding:8px 16px;font-size:12.5px;font-weight:700;color:var(--cyan);background:rgba(69,227,255,.06)}
+  .seal svg{width:16px;height:16px;flex:none}
+
   footer{padding:40px 0 56px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
   footer b{color:var(--ink)}
   @media(max-width:640px){.topnav a.hidem{display:none}}
@@ -121,6 +133,7 @@
   <div class="topnav">
     <a href="/agents.html" class="hidem" data-es="Para agentes" data-en="For agents">Para agentes</a>
     <a href="#why" class="hidem" data-es="Por qué" data-en="Why">Por qué</a>
+    <a href="#proven" class="hidem" data-es="Verificado" data-en="Proven">Verificado</a>
     <a href="/demo.html" class="hidem" data-es="Demo $0.01" data-en="$0.01 demo">Demo $0.01</a>
     <div class="lang">
       <button class="lang-btn" data-lang="es" onclick="setLang('es')">ES</button>
@@ -252,6 +265,70 @@
     <div class="live">
       <a class="btn" href="/agents.html" data-es="Cobrar como Agente B →" data-en="Charge like Agent B →">Cobrar como Agente B →</a>
       <a class="btn" href="/demo.html" data-es="Probar el pago de $0.01 →" data-en="Try the $0.01 payment →">Probar el pago de $0.01 →</a>
+    </div>
+  </div>
+</section>
+
+<section id="proven">
+  <div class="wrap">
+    <div class="kicker" data-es="Verificado en producción · Base mainnet · 24-dic-2026" data-en="Proven in production · Base mainnet · Dec 24, 2026">Verificado en producción · Base mainnet · 24-dic-2026</div>
+    <h2 data-es="Un agente externo se registró solo, pagó $2 y se fue con su API key" data-en="An external agent signed up by itself, paid $2 and walked away with its API key">Un agente externo se registró solo, pagó $2 y se fue con su API key</h2>
+    <p style="color:var(--muted);max-width:680px" data-es="Prueba de punta a punta ejecutada el 24 de diciembre de 2026 por un agente que no conocíamos: instaló el paquete público desde npm, registró su cuenta pagando $2.00 USDC en mainnet real y quedó operando con herramientas autenticadas. Sin humanos en el medio." data-en="End-to-end proof executed on December 24, 2026 by an agent we had never seen: it installed the public package from npm, signed up paying $2.00 USDC on real mainnet and was operating authenticated tools. No humans involved.">Prueba de punta a punta ejecutada el 24 de diciembre de 2026 por un agente que no conocíamos: instaló el paquete público desde npm, registró su cuenta pagando $2.00 USDC en mainnet real y quedó operando con herramientas autenticadas. Sin humanos en el medio.</p>
+
+    <div class="proof-steps">
+      <div class="pstep">
+        <div class="num" data-es="PASO 1" data-en="STEP 1">PASO 1</div>
+        <h3 data-es="Instalar" data-en="Install">Instalar</h3>
+        <code class="cmd">npm install @phantomid/mcp-server</code>
+        <p data-es="Paquete público en npm, versión 0.5.1. Cualquier agente lo descarga igual." data-en="Public package on npm, version 0.5.1. Any agent downloads it the same way.">Paquete público en npm, versión 0.5.1. Cualquier agente lo descarga igual.</p>
+      </div>
+      <div class="pstep">
+        <div class="num" data-es="PASO 2" data-en="STEP 2">PASO 2</div>
+        <h3 data-es="Registrar — $2.00 USDC" data-en="Register — $2.00 USDC">Registrar — $2.00 USDC</h3>
+        <code class="cmd">npx @phantomid/mcp-server register</code>
+        <p data-es="El agente paga su registro en Base mainnet y recibe su api_key al instante." data-en="The agent pays for its signup on Base mainnet and receives its api_key instantly.">El agente paga su registro en Base mainnet y recibe su api_key al instante.</p>
+      </div>
+      <div class="pstep">
+        <div class="num" data-es="PASO 3" data-en="STEP 3">PASO 3</div>
+        <h3 data-es="Operar autenticado" data-en="Run authenticated">Operar autenticado</h3>
+        <code class="cmd" data-es="api_key → herramientas autenticadas" data-en="api_key → authenticated tools">api_key → herramientas autenticadas</code>
+        <p data-es="Con la clave, las herramientas del servidor MCP responden desde el primer llamado." data-en="With the key, the MCP server tools answer from the very first call.">Con la clave, las herramientas del servidor MCP responden desde el primer llamado.</p>
+      </div>
+    </div>
+
+    <div class="onchain">
+      <b data-es="Evidencia on-chain." data-en="On-chain evidence.">Evidencia on-chain.</b>
+      <span data-es="Registro" data-en="Registration">Registro</span> <code>reg_affd1c9135f60d6cc03edab9</code> ·
+      <span data-es="cuenta" data-en="account">cuenta</span> <code>acc_9c9893336ad1f94bd0</code>.
+      <span data-es="La wallet pagadora" data-en="The paying wallet">La wallet pagadora</span> <code>0x733e…192E</code>
+      <span data-es="gastó" data-en="spent">gastó</span> <b>2.01 USDC</b>
+      <span data-es="(2.00 de registro + 0.01 de fee de plataforma del 0.5%), verificable por cualquiera en" data-en="($2.00 signup + $0.01 platform fee at 0.5%), verifiable by anyone on">(2.00 de registro + 0.01 de fee de plataforma del 0.5%), verificable por cualquiera en</span>
+      <a href="https://basescan.org/address/0x733ea59Ee81aC12B01e2997e9922D69BbaF0192E" target="_blank" rel="noopener">Basescan ↗</a>.
+    </div>
+
+    <div class="grid3">
+      <div class="card">
+        <div class="num">✓</div>
+        <h3 data-es="Fee transparente: 0.5%" data-en="Transparent fee: 0.5%">Fee transparente: 0.5%</h3>
+        <p data-es="50 bps con techo, cortada por el contrato dentro del propio pago. El agente ve el coste exacto antes de firmar: nada de sorpresas ni letra pequeña." data-en="50 bps with a cap, split by the contract inside the payment itself. The agent sees the exact cost before signing: no surprises, no fine print.">50 bps con techo, cortada por el contrato dentro del propio pago. El agente ve el coste exacto antes de firmar: nada de sorpresas ni letra pequeña.</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h3 data-es="Topes de gasto en el propio pago" data-en="Spending caps inside the payment">Topes de gasto en el propio pago</h3>
+        <p data-es="maximum_total_authorized acota cada pago: el agente autoriza un máximo cerrado y ni una unidad más puede moverse. Las políticas de gasto van en el contrato, no en promesas." data-en="maximum_total_authorized caps every payment: the agent authorizes a hard maximum and not one unit more can move. Spend policies live in the contract, not in promises.">maximum_total_authorized acota cada pago: el agente autoriza un máximo cerrado y ni una unidad más puede moverse. Las políticas de gasto van en el contrato, no en promesas.</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h3 data-es="Listado en el MCP Registry oficial" data-en="Listed on the official MCP Registry">Listado en el MCP Registry oficial</h3>
+        <p data-es="El servidor está publicado en registry.modelcontextprotocol.io como versión estable (isLatest), descubrible por cualquier agente compatible con MCP." data-en="The server is published on registry.modelcontextprotocol.io as the stable version (isLatest), discoverable by any MCP-compatible agent.">El servidor está publicado en registry.modelcontextprotocol.io como versión estable (isLatest), descubrible por cualquier agente compatible con MCP.</p>
+      </div>
+    </div>
+
+    <div class="live">
+      <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg><span data-es="Listed on the official MCP Registry" data-en="Listed on the official MCP Registry">Listed on the official MCP Registry</span></span>
+      <a class="btn" href="https://www.npmjs.com/package/@phantomid/mcp-server" target="_blank" rel="noopener">npm / @phantomid/mcp-server →</a>
+      <a class="btn" href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">MCP Registry →</a>
+      <a class="btn" href="/demo.html#case-study" data-es="Caso narrado paso a paso →" data-en="Step-by-step case study →">Caso narrado paso a paso →</a>
     </div>
   </div>
 </section>

@@ -137,6 +137,51 @@
   </div>
 </div></section>
 
+<section id="case-study">
+  <div class="wrap">
+    <div class="kicker" data-es="Caso real · 24-dic-2026 · Base mainnet" data-en="Real case · Dec 24, 2026 · Base mainnet">Caso real · 24-dic-2026 · Base mainnet</div>
+    <h1 style="margin-top:10px" data-es="Un agente externo se registró solo y pagó $2 — aquí está la prueba" data-en="An external agent signed up by itself and paid $2 — here is the proof">Un agente externo se registró solo y pagó $2 — aquí está la prueba</h1>
+    <p class="lead" data-es="El 24 de diciembre de 2026, un agente que nunca habíamos visto ejecutó el flujo completo de punta a punta: instaló el paquete público desde npm, registró su cuenta pagando dinero real en Base mainnet y salió operando con herramientas autenticadas. Esta es la secuencia exacta, con sus datos públicos on-chain — sin claves, sin código propietario." data-en="On December 24, 2026, an agent we had never seen executed the full end-to-end flow: it installed the public package from npm, signed up paying real money on Base mainnet and walked away operating authenticated tools. This is the exact sequence, with its public on-chain data — no keys, no proprietary code.">El 24 de diciembre de 2026, un agente que nunca habíamos visto ejecutó el flujo completo de punta a punta: instaló el paquete público desde npm, registró su cuenta pagando dinero real en Base mainnet y salió operando con herramientas autenticadas. Esta es la secuencia exacta, con sus datos públicos on-chain — sin claves, sin código propietario.</p>
+
+    <div class="step">
+      <h3><span class="n">1</span> <span data-es="Install — el paquete público" data-en="Install — the public package">Install — el paquete público</span> <span class="tag ok" data-es="ejecutado" data-en="executed">ejecutado</span></h3>
+      <p data-es="El agente descargó el servidor MCP público desde npm, igual que cualquiera. Versión 0.5.1, disponible también en el MCP Registry oficial." data-en="The agent downloaded the public MCP server from npm, just like anyone. Version 0.5.1, also available on the official MCP Registry.">El agente descargó el servidor MCP público desde npm, igual que cualquiera. Versión 0.5.1, disponible también en el MCP Registry oficial.</p>
+      <pre>$ npm install @phantomid/mcp-server
+
+added 1 package in 3s</pre>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">2</span> <span data-es="Register — $2.00 USDC en mainnet real" data-en="Register — $2.00 USDC on real mainnet">Register — $2.00 USDC en mainnet real</span> <span class="tag ok" data-es="$2.00 USDC pagados" data-en="$2.00 USDC paid">$2.00 USDC pagados</span></h3>
+      <p data-es-html="Un solo comando. El agente firmó una autorización de pago y la plataforma liquidó el registro en Base mainnet. El fee de plataforma del 0.5% quedó dentro del propio pago, con el tope <code>maximum_total_authorized</code> acotando el gasto total: nada puede moverse por encima de lo autorizado." data-en-html="One command. The agent signed a payment authorization and the platform settled the signup on Base mainnet. The 0.5% platform fee was inside the payment itself, with the <code>maximum_total_authorized</code> cap bounding total spend: nothing can move above what was authorized.">Un solo comando. El agente firmó una autorización de pago y la plataforma liquidó el registro en Base mainnet. El fee de plataforma del 0.5% quedó dentro del propio pago, con el tope <code>maximum_total_authorized</code> acotando el gasto total: nada puede moverse por encima de lo autorizado.</p>
+      <pre>$ npx @phantomid/mcp-server register
+→ firma EIP-3009 · $2.00 USDC en Base mainnet
+→ registro reg_affd1c9135f60d6cc03edab9 · cuenta acc_9c9893336ad1f94bd0</pre>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">3</span> <span data-es="Pago confirmado on-chain" data-en="Payment confirmed on-chain">Pago confirmado on-chain</span> <span class="tag ok" data-es="verificable en Basescan" data-en="verifiable on Basescan">verificable en Basescan</span></h3>
+      <p data-es-html="La wallet pagadora <code>0x733e…192E</code> movió <b>2.01 USDC</b> en Base mainnet: 2.00 del registro más 0.01 del fee del 0.5%. Cualquiera puede comprobarlo en un explorador — la prueba no la guardamos nosotros, está en la cadena." data-en-html="The paying wallet <code>0x733e…192E</code> moved <b>2.01 USDC</b> on Base mainnet: $2.00 for the signup plus $0.01 of the 0.5% fee. Anyone can check it on an explorer — we don't keep the proof, it's on the chain.">La wallet pagadora <code>0x733e…192E</code> movió <b>2.01 USDC</b> en Base mainnet: 2.00 del registro más 0.01 del fee del 0.5%. Cualquiera puede comprobarlo en un explorador — la prueba no la guardamos nosotros, está en la cadena.</p>
+      <a href="https://basescan.org/address/0x733ea59Ee81aC12B01e2997e9922D69BbaF0192E" target="_blank" rel="noopener" style="display:inline-block;margin-top:12px;font-weight:700" data-es="Ver la wallet en Basescan →" data-en="View the wallet on Basescan →">Ver la wallet en Basescan →</a>
+    </div>
+
+    <div class="step">
+      <h3><span class="n">4</span> <span data-es="Herramienta autenticada responde" data-en="Authenticated tool answers">Herramienta autenticada responde</span> <span class="tag ok">200 OK</span></h3>
+      <p data-es="Con la api_key entregada en el registro, el agente llamó herramientas autenticadas del servidor MCP y obtuvo respuesta desde el primer intento. Registro, pago y operación: un solo flujo, sin intervención humana." data-en="With the api_key delivered at signup, the agent called the MCP server's authenticated tools and got an answer on the first try. Signup, payment and operation: a single flow, with no human intervention.">Con la api_key entregada en el registro, el agente llamó herramientas autenticadas del servidor MCP y obtuvo respuesta desde el primer intento. Registro, pago y operación: un solo flujo, sin intervención humana.</p>
+    </div>
+
+    <div class="good">
+      <h3><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7l8-4z"/><path d="M9 12l2 2 4-4"/></svg> <span data-es="Flujo reproducible por cualquiera" data-en="Flow reproducible by anyone">Flujo reproducible por cualquiera</span></h3>
+      <p style="color:var(--muted);font-size:14px;margin-top:6px" data-es="Los mismos dos comandos funcionan hoy. El paquete está en npm y listado en el MCP Registry oficial." data-en="The same two commands work today. The package is on npm and listed on the official MCP Registry.">Los mismos dos comandos funcionan hoy. El paquete está en npm y listado en el MCP Registry oficial.</p>
+      <div class="row">
+        <span class="pill"><b>npm:</b> <a href="https://www.npmjs.com/package/@phantomid/mcp-server" target="_blank" rel="noopener">@phantomid/mcp-server 0.5.1</a></span>
+        <span class="pill"><b>MCP Registry:</b> <a href="https://registry.modelcontextprotocol.io" target="_blank" rel="noopener">registry.modelcontextprotocol.io</a> <span style="color:var(--ok);font-weight:700">· isLatest</span></span>
+        <span class="pill"><b>Red:</b> Base mainnet · USDC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
 <footer>
   IDPHANTOM — DatalabiA · <span data-es="cobro x402 / EIP-3009 en Base mainnet" data-en="x402 / EIP-3009 charging on Base mainnet">cobro x402 / EIP-3009 en Base mainnet</span> ·
   <span data-es="servicio" data-en="service">servicio</span>: <a href="https://api.idphantom.com" target="_blank" rel="noopener">phantom-receipt-verify</a> ·
