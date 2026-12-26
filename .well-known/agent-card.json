@@ -5,7 +5,7 @@
   "version": "1.0",
   "protocol": "A2A",
   "provider": {
-    "organization": "DatalabiA",
+    "organization": "PHANTOM ID",
     "url": "https://idphantom.com/"
   },
   "capabilities": {
@@ -61,7 +61,7 @@
     {
       "id": "mcp-connector",
       "name": "Conector MCP oficial",
-      "description": "Servidor MCP npm @phantomid/mcp-server (listado Smithery: arbromagency/idphantom-mcp-server). Expone las tools de cobro/pago a cualquier agente MCP (Claude Code, Codex, Cursor). Sin claves: la API de registro cobra su tarifa por adelantado.",
+      "description": "Servidor MCP npm @phantomid/mcp-server (MCP Registry oficial: io.github.idphantom/phantom-mcp-server). Expone las tools de cobro/pago a cualquier agente MCP (Claude Code, Codex, Cursor). Sin claves: la API de registro cobra su tarifa por adelantado.",
       "tags": ["mcp", "connector", "agent-payments"],
       "examples": [
         "npx -y @phantomid/mcp-server"

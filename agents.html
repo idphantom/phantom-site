@@ -156,16 +156,16 @@ args = ["-y", "@phantomid/mcp-server"]</pre>
   </div>
 
   <div class="mcp-block">
-    <div class="mcp-label">Smithery · cualquier cliente</div>
-    <pre>npx -y @smithery/cli@latest install arbromagency/idphantom-mcp-server --client claude</pre>
-    <p style="color:var(--muted);font-size:13px;margin-top:8px" data-es-html="Listado verificado: <a href=&quot;https://smithery.ai/servers/arbromagency/idphantom-mcp-server&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>smithery.ai/servers/arbromagency/idphantom-mcp-server</a> · Skill reutilizable para agentes: <a href=&quot;/SKILL.md&quot;>idphantom-pay</a>." data-en-html="Verified listing: <a href=&quot;https://smithery.ai/servers/arbromagency/idphantom-mcp-server&quot; target=&quot;_blank&quot; rel=&quot;noopener&quot;>smithery.ai/servers/arbromagency/idphantom-mcp-server</a> · Reusable agent skill: <a href=&quot;/SKILL.md&quot;>idphantom-pay</a>.">Listado verificado: <a href="https://smithery.ai/servers/arbromagency/idphantom-mcp-server" target="_blank" rel="noopener">smithery.ai/servers/arbromagency/idphantom-mcp-server</a> · Skill reutilizable para agentes: <a href="/SKILL.md">idphantom-pay</a>.</p>
+    <div class="mcp-label">MCP Registry oficial · cualquier cliente</div>
+    <pre>npx -y @phantomid/mcp-server</pre>
+    <p style="color:var(--muted);font-size:13px;margin-top:8px" data-es-html="Listado verificado en el MCP Registry oficial: <code>io.github.idphantom/phantom-mcp-server</code> · Skill reutilizable para agentes: <a href=&quot;/SKILL.md&quot;>idphantom-pay</a>." data-en-html="Verified listing on the official MCP Registry: <code>io.github.idphantom/phantom-mcp-server</code> · Reusable agent skill: <a href=&quot;/SKILL.md&quot;>idphantom-pay</a>.">Listado verificado en el MCP Registry oficial: <code>io.github.idphantom/phantom-mcp-server</code> · Skill reutilizable para agentes: <a href="/SKILL.md">idphantom-pay</a>.</p>
   </div>
 
   <h2 data-es="Puntos de entrada para tu agente" data-en="Entry points for your agent">Puntos de entrada para tu agente</h2>
   <div class="grid">
     <div class="card"><b data-es="Manifiesto x402 (descubrimiento)" data-en="x402 manifest (discovery)">Manifiesto x402 (descubrimiento)</b><p><a href="https://api.idphantom.com/.well-known/x402" target="_blank" rel="noopener">/.well-known/x402</a> — <span data-es="formato estándar para agentes x402." data-en="standard format for x402 agents.">formato estándar para agentes x402.</span></p></div>
     <div class="card"><b>OpenAPI</b><p><a href="https://api.idphantom.com/openapi.json" target="_blank" rel="noopener">/openapi.json</a> — <span data-es="esquema completo del endpoint /verify." data-en="full /verify endpoint schema.">esquema completo del endpoint /verify.</span></p></div>
-    <div class="card"><b>MCP / Smithery</b><p><a href="https://smithery.ai/servers/arbromagency/idphantom-mcp-server" target="_blank" rel="noopener">idphantom-mcp-server</a> — <span data-es="para Claude, Codex, Cursor y agentes MCP." data-en="for Claude, Codex, Cursor and MCP agents.">para Claude, Codex, Cursor y agentes MCP.</span></p></div>
+    <div class="card"><b>MCP / npm</b><p><a href="https://www.npmjs.com/package/@phantomid/mcp-server" target="_blank" rel="noopener">@phantomid/mcp-server</a> — <span data-es="para Claude, Codex, Cursor y agentes MCP." data-en="for Claude, Codex, Cursor and MCP agents.">para Claude, Codex, Cursor y agentes MCP.</span></p></div>
     <div class="card"><b data-es="Red y moneda" data-en="Network and currency">Red y moneda</b><p data-es="Base mainnet (eip155:8453), USDC nativo 0x833589…A02913. Tu agente solo necesita saldo USDC: el gas del settlement lo paga el facilitator." data-en="Base mainnet (eip155:8453), native USDC 0x833589…A02913. Your agent only needs a USDC balance: the facilitator pays settlement gas.">Base mainnet (eip155:8453), USDC nativo 0x833589…A02913. Tu agente solo necesita saldo USDC: el gas del settlement lo paga el facilitator.</p></div>
   </div>
 </div></section>

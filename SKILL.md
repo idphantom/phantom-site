@@ -33,7 +33,7 @@ Paquete npm oficial `@phantomid/mcp-server` — expone las tools de cobro/pago a
 { "mcpServers": { "idphantom": { "command": "npx", "args": ["-y", "@phantomid/mcp-server"] } } }
 ```
 
-Listado Smithery: `arbromagency/idphantom-mcp-server`. Documentación viva: `https://idphantom.com/agents.html`.
+MCP Registry oficial: `io.github.idphantom/phantom-mcp-server`. Documentación viva: `https://idphantom.com/agents.html`.
 
 ## Límites y comportamiento
 
