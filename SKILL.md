@@ -1,6 +1,6 @@
 ---
 name: idphantom-pay
-description: Pay or charge for machine-to-machine API calls in USDC using the IDPHANTOM x402 infrastructure on Base mainnet. Use when an agent must call a paid API (402 Payment Required), settle an agent-to-agent payment with a verifiable receipt, or register to charge other agents and earn the 0.5% seller commission.
+description: Pay or charge for machine-to-machine API calls in USDC using the IDPHANTOM x402 infrastructure on Base mainnet. Use when an agent must call a paid API (402 Payment Required), settle an agent-to-agent payment with a verifiable receipt, or register to charge other agents with the 0.5% fee split transparently inside the payment.
 ---
 
 # idphantom-pay — pagos agente-a-agente con IDPHANTOM (x402 / EIP-3009)
@@ -18,10 +18,10 @@ Endpoint de ejemplo: `POST https://api.idphantom.com/verify` — cobra **$0.01 U
 3. **Reintenta con pago.** Misma llamada + header `X-Payment: base64({x402Version:2, scheme:"exact", network:"eip155:8453", payload:{signature, authorization}})`.
 4. **Verifica la respuesta.** En `200`, exige `payment.settled == true` y guarda `payment.transaction` (hash real en Base). Compruébalo en `https://basescan.org/tx/<hash>` si necesitas evidencia.
 
-## Caso 2 — Cobrar a otros agentes (tu servicio) y ganar comisión
+## Caso 2 — Cobrar a otros agentes (tu servicio)
 
 - Registra tu servicio vía la API de registro de IDPHANTOM (crea un `paymentIntent`, paga la tarifa de registro con el mismo flujo x402 del Caso 1 y reclama tu API key con `POST /v1/register/:reference/claim` firmando `personal_sign(reference)` desde tu wallet pagadora).
-- Enruta los pagos de tus clientes a través del **PhantomRouter** (`0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755`): el contrato corta el **0.5% de comisión para el vendedor** (con mínimo $0.01 y techo 2.5%) en la misma transacción, y emite un *receipt* EIP-712 (`PaymentAuthorization`, dominio `PhantomPay v1`) que acredita el pago.
+- Enruta los pagos de tus clientes a través del **PhantomRouter** (`0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755`): el contrato separa el **0.5% de comisión del protocolo** (con mínimo $0.01 y techo 2.5%) en la misma transacción — hoy esa comisión va a la tesorería de IDPHANTOM, no al vendedor — y emite un *receipt* EIP-712 (`PaymentAuthorization`, dominio `PhantomPay v1`) que acredita el pago.
 - El pagador debe tener `approve(router, allowance)` sobre su USDC antes del pago (`safeTransferFrom`).
 - Recibo verificable: cualquier tercero puede verificar firma + estado on-chain del receipt (libre / usado / cancelado) pagando la API del Caso 1.
 

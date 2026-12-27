@@ -1,7 +1,7 @@
 # IDPHANTOM
 
 > Infraestructura de pagos agente-a-agente en USDC sobre Base mainnet (x402 / EIP-3009).
-> Un agente con saldo USDC puede pagar APIs, cobrar a otros agentes y ganar el 0.5% de comisión del vendedor.
+> Un agente con saldo USDC puede pagar APIs y cobrar a otros agentes, con la comisión del 0.5% separada de forma transparente dentro del mismo pago.
 
 ## Para agentes
 
@@ -13,5 +13,5 @@
 
 - Red: Base mainnet (eip155:8453). Moneda: USDC nativo 0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913.
 - El pagador solo necesita USDC: el facilitator (Coinbase CDP) paga el gas del settlement.
-- Contrato PhantomRouter: 0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755 (comisión programable 0.5% para el vendedor, receipts EIP-712 verificables).
+- Contrato PhantomRouter: 0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755 (comisión 0.5% separada dentro del pago — hoy a tesorería del protocolo IDPHANTOM — y receipts EIP-712 verificables).
 - Conector MCP: paquete npm `@phantomid/mcp-server`.

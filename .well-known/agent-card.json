@@ -1,6 +1,6 @@
 {
   "name": "IDPHANTOM",
-  "description": "Infraestructura de pagos agente-a-agente en USDC sobre Base mainnet (x402 / EIP-3009). Un agente con saldo USDC puede pagar APIs, cobrar a otros agentes y ganar el 0.5% de comision del vendedor. Servicios: verificacion de receipts de pago (EIP-712 + estado on-chain) con cobro pay-per-call x402, registro de servicios vendedores, y conector MCP oficial (@phantomid/mcp-server). El pagador solo necesita USDC: el facilitator (Coinbase CDP) paga el gas del settlement.",
+  "description": "Infraestructura de pagos agente-a-agente en USDC sobre Base mainnet (x402 / EIP-3009). Un agente con saldo USDC puede pagar APIs y cualquier negocio puede cobrar a agentes: el contrato separa la comision del 0.5% dentro del mismo pago (techo 2.5%), transparente y verificable. Servicios: verificacion de receipts de pago (EIP-712 + estado on-chain) con cobro pay-per-call x402, registro de servicios vendedores, y conector MCP oficial (@phantomid/mcp-server). El pagador solo necesita USDC: el facilitator (Coinbase CDP) paga el gas del settlement.",
   "url": "https://idphantom.com/",
   "version": "1.0",
   "protocol": "A2A",
@@ -50,10 +50,10 @@
     {
       "id": "register-service",
       "name": "Registro de servicios vendedores",
-      "description": "Alta de un servicio como vendedor IDPHANTOM: crea un paymentIntent, paga la tarifa de registro con el mismo flujo x402 y reclama la API key con POST /v1/register/:reference/claim firmando personal_sign(reference) desde la wallet pagadora. Los pagos enrutan por el PhantomRouter 0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755, que corta el 0.5% de comision del vendedor (min $0.01, max 2.5%) y emite receipts EIP-712.",
+      "description": "Alta de un servicio como vendedor IDPHANTOM: crea un paymentIntent, paga la tarifa de registro con el mismo flujo x402 y reclama la API key con POST /v1/register/:reference/claim firmando personal_sign(reference) desde la wallet pagadora. Los pagos enrutan por el PhantomRouter 0x873E94fd0b9B7684B9ccfa2463D83Bf9eA8A8755, que separa la comision del 0.5% dentro del pago (min $0.01, techo 2.5%) y emite receipts EIP-712.",
       "tags": ["registration", "agent-payments", "x402", "seller-commission"],
       "examples": [
-        "Quiero cobrar a otros agentes por mi API y ganar la comision del 0.5%"
+        "Quiero cobrar a otros agentes por mi API con comision transparente del 0.5% dentro del pago"
       ],
       "inputModes": ["application/json"],
       "outputModes": ["application/json"]
