@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IDPHANTOM — Fund your agent / Fondeá tu agente</title>
+<meta name="description" content="Fund your AI agent with a card. USDC arrives directly to its wallet on Base. PHANTOM never holds your funds.">
+<link rel="icon" href="favicon.png">
+<style>
+  :root{
+    --bg:#05070D; --bg2:#0A0F1E; --ink:#EAF2FF; --muted:#8B9BB8;
+    --blue:#3D7BFF; --cyan:#45E3FF; --line:#16233D; --ok:#3DFFA0; --warn:#FFB03D; --err:#FF5D5D;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--bg);color:var(--ink);font-family:"Segoe UI",system-ui,Arial,sans-serif;line-height:1.6}
+  .wrap{max-width:760px;margin:0 auto;padding:0 24px}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .topbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 24px;background:rgba(5,7,13,.85);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand img{height:30px;width:30px;object-fit:contain}
+  .brand b{font-size:17px;letter-spacing:1.5px;font-weight:800}
+  .brand b span{color:var(--cyan)}
+  .topnav{display:flex;align-items:center;gap:18px}
+  .topnav a{color:var(--muted);font-size:13.5px;font-weight:600}
+  .topnav a:hover{color:var(--cyan);text-decoration:none}
+  .lang{display:flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+  .lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;
+    padding:6px 11px;cursor:pointer;font-family:inherit}
+  .lang button.on{background:linear-gradient(90deg,var(--blue),var(--cyan));color:#04121F}
+
+  main{padding:56px 0 80px}
+  .kicker{color:var(--cyan);font-size:12.5px;font-weight:700;letter-spacing:3px;text-transform:uppercase}
+  h1{font-size:clamp(26px,4vw,38px);font-weight:800;margin:10px 0 12px;line-height:1.2}
+  h1 span{background:linear-gradient(90deg,var(--blue),var(--cyan));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .sub{color:var(--muted);max-width:560px;font-size:15.5px}
+
+  .card{border:1px solid var(--line);border-radius:14px;padding:28px;background:linear-gradient(180deg,var(--bg2),var(--bg));margin-top:28px}
+  label{display:block;font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--muted);text-transform:uppercase;margin:18px 0 6px}
+  label:first-of-type{margin-top:0}
+  input,select{width:100%;padding:13px 14px;border-radius:10px;border:1px solid var(--line);background:#0D1526;
+    color:var(--ink);font-size:15px;font-family:inherit;outline:none;transition:border-color .15s}
+  input:focus,select:focus{border-color:var(--blue)}
+  input::placeholder{color:#4A5B7A}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media (max-width:560px){.row{grid-template-columns:1fr}}
+
+  .cta{display:inline-block;width:100%;margin-top:24px;padding:14px 26px;border-radius:10px;font-weight:700;font-size:15.5px;
+    color:#04121F;background:linear-gradient(90deg,var(--blue),var(--cyan));border:0;cursor:pointer;font-family:inherit;
+    transition:.2s;text-align:center}
+  .cta:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 8px 30px rgba(61,123,255,.35)}
+  .cta:disabled{opacity:.45;cursor:not-allowed}
+
+  .note{margin-top:16px;font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px}
+  .note b{color:var(--ink)}
+
+  .alert{margin-top:20px;border-radius:10px;padding:16px 18px;font-size:14.5px;display:none}
+  .alert.err{display:block;background:rgba(255,93,93,.08);border:1px solid rgba(255,93,93,.35);color:#FFC9C9}
+  .alert.warn{display:block;background:rgba(255,176,61,.08);border:1px solid rgba(255,176,61,.35);color:#FFE0B0}
+  .alert.ok{display:block;background:rgba(61,255,160,.07);border:1px solid rgba(61,255,160,.3);color:#C9FFE4}
+
+  #rampPanel{display:none;margin-top:28px}
+  #rampFrame{width:100%;height:680px;border:1px solid var(--line);border-radius:14px;background:#0D1526}
+  .statusline{display:flex;align-items:center;gap:10px;margin-top:16px;font-size:14px;color:var(--muted)}
+  .dot{width:10px;height:10px;border-radius:50%;background:var(--muted);flex:none}
+  .dot.created{background:var(--warn)} .dot.pay_success{background:var(--cyan)} .dot.finished{background:var(--ok)} .dot.pay_fail{background:var(--err)}
+  .orderno{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--muted);word-break:break-all;margin-top:8px}
+
+  footer{border-top:1px solid var(--line);padding:28px 24px;color:var(--muted);font-size:12.5px;text-align:center}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><img src="logo.png" alt="IDPHANTOM"><b>ID<span>PHANTOM</span></b></a>
+  <nav class="topnav">
+    <a href="index.html" data-i18n="nav_home">Inicio</a>
+    <a href="agents.html">Agents</a>
+    <a href="demo.html">Demo</a>
+    <div class="lang">
+      <button id="btnEs" class="on" onclick="setLang('es')">ES</button>
+      <button id="btnEn" onclick="setLang('en')">EN</button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <div class="kicker">PHANTOM Funding</div>
+  <h1 data-i18n="title">Fondeá tu agente <span>con tarjeta</span></h1>
+  <p class="sub" data-i18n="subtitle">Pagás con Visa, Mastercard o transferencia local. El USDC llega <b>directo a la wallet de tu agente</b> en Base. PHANTOM nunca custodia tu dinero.</p>
+
+  <div class="card">
+    <form id="fundForm" autocomplete="off">
+      <label for="address" data-i18n="lbl_address">Wallet del agente (0x…)</label>
+      <input id="address" name="address" placeholder="0x1234…abcd" spellcheck="false" required>
+      <div class="row">
+        <div>
+          <label for="amount" data-i18n="lbl_amount">Monto</label>
+          <input id="amount" name="amount" placeholder="50" inputmode="decimal" required>
+        </div>
+        <div>
+          <label for="fiat" data-i18n="lbl_fiat">Moneda</label>
+          <select id="fiat" name="fiat">
+            <option value="USD" selected>USD — Dólar</option>
+            <option value="CRC">CRC — Colón</option>
+            <option value="MXN">MXN — Peso mexicano</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="GTQ">GTQ — Quetzal</option>
+            <option value="PAB">PAB — Balboa</option>
+            <option value="DOP">DOP — Peso dominicano</option>
+            <option value="COP">COP — Peso colombiano</option>
+            <option value="ARS">ARS — Peso argentino</option>
+            <option value="BRL">BRL — Real</option>
+          </select>
+        </div>
+      </div>
+      <button class="cta" id="goBtn" type="submit" data-i18n="btn">Continuar al pago seguro →</button>
+    </form>
+
+    <div class="alert err" id="errBox"></div>
+    <div class="alert warn" id="waitBox">
+      <span data-i18n="wait_title"><b>Fondeo con tarjeta en activación.</b></span>
+      <span data-i18n="wait_body">Estamos habilitando el procesador de tarjetas (Alchemy Pay). Mientras tanto podés fondear con la opción vigente:</span>
+      <a href="https://pay.coinbase.com" target="_blank" rel="noopener">Coinbase Onramp ↗</a>
+    </div>
+
+    <p class="note" data-i18n="note">El pago lo procesa <b>Alchemy Pay</b> (licencias: FINTRAC, AUSTRAC, Visa TPA). PHANTOM solo firma tu orden y te muestra el recibo — <b>nunca toca tu tarjeta ni tu dinero</b>.</p>
+  </div>
+
+  <div class="card" id="rampPanel">
+    <iframe id="rampFrame" title="Alchemy Pay — compra segura" allow="accelerometer; autoplay; camera; gyroscope; payment"></iframe>
+    <div class="statusline"><span class="dot" id="statusDot"></span><span id="statusText"></span></div>
+    <div class="orderno" id="orderNo"></div>
+  </div>
+</main>
+
+<footer>
+  IDPHANTOM · AI Payments Infrastructure · <a href="https://api.idphantom.com/.well-known/x402">x402</a> · Base mainnet
+</footer>
+
+<script>
+const API = "https://pay.idphantom.com";
+
+const I18N = {
+  es: {
+    nav_home: "Inicio",
+    title: 'Fondeá tu agente <span>con tarjeta</span>',
+    subtitle: "Pagás con Visa, Mastercard o transferencia local. El USDC llega <b>directo a la wallet de tu agente</b> en Base. PHANTOM nunca custodia tu dinero.",
+    lbl_address: "Wallet del agente (0x…)",
+    lbl_amount: "Monto",
+    lbl_fiat: "Moneda",
+    btn: "Continuar al pago seguro →",
+    wait_title: "<b>Fondeo con tarjeta en activación.</b> ",
+    wait_body: "Estamos habilitando el procesador de tarjetas (Alchemy Pay). Mientras tanto podés fondear con la opción vigente: ",
+    note: "El pago lo procesa <b>Alchemy Pay</b> (licencias: FINTRAC, AUSTRAC, Visa TPA). PHANTOM solo firma tu orden y te muestra el recibo — <b>nunca toca tu tarjeta ni tu dinero</b>.",
+    err_address: "La wallet del agente debe ser una dirección 0x de 42 caracteres.",
+    err_amount: "Ingresá un monto válido (ej. 50 o 25.50).",
+    err_generic: "No pudimos crear la orden. Intentá de nuevo en unos segundos.",
+    st_created: "Orden creada — completá el pago en la ventana segura.",
+    st_pay_success: "Pago recibido — enviando USDC a la wallet del agente…",
+    st_finished: "✓ Listo: el USDC ya está en la wallet del agente.",
+    st_pay_fail: "El pago falló. Podés generar una nueva orden.",
+    st_polling: " (consultando estado…)",
+  },
+  en: {
+    nav_home: "Home",
+    title: 'Fund your agent <span>by card</span>',
+    subtitle: "Pay with Visa, Mastercard or local transfer. USDC arrives <b>straight to your agent's wallet</b> on Base. PHANTOM never holds your money.",
+    lbl_address: "Agent wallet (0x…)",
+    lbl_amount: "Amount",
+    lbl_fiat: "Currency",
+    btn: "Continue to secure payment →",
+    wait_title: "<b>Card funding is being activated.</b> ",
+    wait_body: "We are enabling the card processor (Alchemy Pay). In the meantime you can fund with the live option: ",
+    note: "Payment is processed by <b>Alchemy Pay</b> (licensed: FINTRAC, AUSTRAC, Visa TPA). PHANTOM only signs your order and shows the receipt — <b>it never touches your card or your money</b>.",
+    err_address: "The agent wallet must be a 42-character 0x address.",
+    err_amount: "Enter a valid amount (e.g. 50 or 25.50).",
+    err_generic: "We could not create the order. Please try again in a few seconds.",
+    st_created: "Order created — complete the payment in the secure window.",
+    st_pay_success: "Payment received — sending USDC to the agent wallet…",
+    st_finished: "✓ Done: USDC is in the agent's wallet.",
+    st_pay_fail: "Payment failed. You can create a new order.",
+    st_polling: " (checking status…)",
+  }
+};
+let LANG = "es";
+function setLang(l) {
+  LANG = l;
+  document.documentElement.lang = l;
+  document.getElementById("btnEs").classList.toggle("on", l === "es");
+  document.getElementById("btnEn").classList.toggle("on", l === "en");
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (I18N[l][k]) el.innerHTML = I18N[l][k];
+  });
+}
+
+const $ = id => document.getElementById(id);
+let pollTimer = null;
+
+function showErr(msg) { $("errBox").textContent = msg; $("errBox").className = "alert err"; }
+function hideAlerts() { $("errBox").className = "alert err"; $("errBox").style.display = "none"; $("waitBox").style.display = "none"; }
+$("errBox").style.display = "none"; $("waitBox").style.display = "none";
+
+function setStatus(state) {
+  const dot = $("statusDot");
+  dot.className = "dot " + state;
+  const key = { created: "st_created", pay_success: "st_pay_success", finished: "st_finished", pay_fail: "st_pay_fail" }[state];
+  $("statusText").innerHTML = I18N[LANG][key] || state;
+}
+
+async function pollStatus(mon) {
+  clearInterval(pollTimer);
+  pollTimer = setInterval(async () => {
+    try {
+      const r = await fetch(`${API}/v1/ramp/orders/${mon}`);
+      if (!r.ok) return;
+      const o = await r.json();
+      setStatus(o.state);
+      if (o.state === "finished" || o.state === "pay_fail") clearInterval(pollTimer);
+    } catch (_) { /* red intermitente: se reintenta en el próximo tick */ }
+  }, 15000);
+}
+
+$("fundForm").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  hideAlerts();
+  $("rampPanel").style.display = "none";
+  clearInterval(pollTimer);
+
+  const address = $("address").value.trim();
+  const amount = $("amount").value.trim();
+  const fiat = $("fiat").value;
+
+  if (!/^0x[0-9a-fA-F]{40}$/.test(address)) return showErr(I18N[LANG].err_address);
+  if (!/^\d+(\.\d{1,2})?$/.test(amount) || Number(amount) <= 0) return showErr(I18N[LANG].err_amount);
+
+  $("goBtn").disabled = true;
+  try {
+    const r = await fetch(`${API}/v1/ramp/funding-link`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ address, fiat, fiat_amount: amount }),
+    });
+    if (r.status === 503) {
+      // Fail-closed de la API: llaves del procesador aún no instaladas (KYB).
+      $("waitBox").style.display = "block";
+      return;
+    }
+    if (!r.ok) {
+      const j = await r.json().catch(() => ({}));
+      return showErr(j?.error?.message || I18N[LANG].err_generic);
+    }
+    const data = await r.json();
+    $("rampFrame").src = data.url;
+    $("orderNo").textContent = "Order: " + data.merchant_order_no;
+    $("rampPanel").style.display = "block";
+    setStatus("created");
+    $("rampPanel").scrollIntoView({ behavior: "smooth" });
+    pollStatus(data.merchant_order_no);
+  } catch (_) {
+    showErr(I18N[LANG].err_generic);
+  } finally {
+    $("goBtn").disabled = false;
+  }
+});
+</script>
+</body>
+</html>
